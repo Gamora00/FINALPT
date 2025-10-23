@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DATA STRUCTURE AND ALGORITHMS MAPPING</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../style/mystyle.css" />
+</head>
+
+  <h2>Plot Location</h2>
+  <div id="map"></div>
+  
+
+  <!-- Plot Form (hidden by default) -->
+  <div id="plotForm">
+    <span id="closeForm" class="close-btn">&times;</span>
+    <h3>Plot Marker</h3>
+    <label>Latitude:</label>
+    <input type="text" id="lat" />
+    <label>Longitude:</label>
+    <input type="text" id="lng" />
+    <label>Category:</label>
+    <select id="category">
+      <option value="">- Select Category -</option>
+      <option value="Restaurant">Restaurant</option>
+      <option value="Church">Church</option>
+      <option value="Mall">Mall</option>
+      <option value="School">School</option>
+      <option value="Park">Park</option>
+    </select>
+    <div class="form-buttons">
+      <button id="newBtn">New</button>
+      <button id="saveBtn">Save</button>
+    </div>
+  </div>
+
+  <!-- <button id="endRoute">End Route</button> -->
+
+
+  <form>
+  <div class="row">
+    <div class="col-6">
+      <label for="pickUp" class="form-label">Pick-Up Address</label>
+    <input type="text"  class="form-control" id="pickUp" placeholder="House number/Street/Purok/Brgy/City or Municipality">
+    
+    </div>
+    <div class="col-6">
+      <label for="delivery" class="form-label">Delivery Address</label>
+    <input type="text" class="form-control" id="delivery" placeholder="House number/Street/Purok/Brgy/City or Municipality" >
+    </div>
+  </div>
+  <div class="mb-3">
+    
+  </div>
+  <div class="row">
+    <label for="date" class="form-label">Delivery Date</label>
+    <input type="date" id="date" class="form-control">
+  </div>
+  <div class="mb-3">
+  <label for="description" class="form-label">Description</label>
+  <textarea class="form-control" id="description" rows="3"></textarea>
+</div>
+  <button type="button" id="submit" class="btn btn-primary">Submit</button>
+</form>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+  <script>
+    $.ajax({
+        url: "../../database/verify.php", 
+        method: "GET",
+        dataType: "json",
+        success: function(response) {
+          if (!response.success) {
+            alert("You must log in first!");
+            window.location.href = "../login.html";
+            return;
+          }
+
+          if (response.role !== "user") {
+            alert("Access denied for admin!");
+            window.location.href = "../admin.php";
+          }
+        },
+        error: function() {
+          alert("Error verifying session. Please log in again.");
+          window.location.href = "../pages/login.html";
+        }
+      });
+  </script>
+  <script src="../../script/map.js"></script>
+</body>
+</html>
+

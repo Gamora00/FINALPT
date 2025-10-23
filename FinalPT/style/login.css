@@ -1,0 +1,32 @@
+*{
+    padding: 0;margin: 0;
+    box-sizing: border-box;
+}
+
+
+.login-container{
+    background: url('../images/loginBackground.jpeg');
+    width: 100%;
+    height: 100vh;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    z-index: 111;
+}
+
+.login-container::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background-color: rgba(0, 0, 0, .5);
+}
+
+.form-container{
+    width: 50%;
+    color: #fff;
+    margin-inline: auto;
+}
